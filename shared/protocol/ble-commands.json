@@ -1,0 +1,21 @@
+{
+  "transport": "NUS text lines, one JSON object per line, newline-terminated",
+  "commands": {
+    "map.get": { "request": { "cmd": "map.get" }, "response": { "ok": true, "data": "StripMap" } },
+    "map.set": { "request": { "cmd": "map.set", "data": "StripMap" }, "response": { "ok": true, "cmd": "map.set" } },
+    "test.connector": {
+      "request": { "cmd": "test.connector", "data": { "id": "A", "pattern": "red|green|blue|walk|off" } }
+    },
+    "config.brightness": { "request": { "cmd": "config.brightness", "data": { "value": 128 } } },
+    "scene.preview": {
+      "request": {
+        "cmd": "scene.preview",
+        "data": {
+          "segments": [{ "connector": "A", "effect": "solid", "color": [255, 0, 0] }]
+        }
+      }
+    },
+    "ping": { "request": { "cmd": "ping" }, "response": { "ok": true, "pong": true } }
+  },
+  "errors": { "ok": false, "err": "message" }
+}

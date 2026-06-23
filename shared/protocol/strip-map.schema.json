@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StripMap",
+  "type": "object",
+  "required": ["version", "sign_name", "connectors"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "sign_name": { "type": "string", "maxLength": 64 },
+    "connectors": {
+      "type": "array",
+      "minItems": 26,
+      "maxItems": 26,
+      "items": {
+        "type": "object",
+        "required": ["id", "enabled", "order", "led_count"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]$" },
+          "label": { "type": ["string", "null"], "maxLength": 8 },
+          "led_count": { "type": "integer", "minimum": 0, "maximum": 300 },
+          "enabled": { "type": "boolean" },
+          "order": { "type": "integer", "minimum": 0, "maximum": 25 }
+        }
+      }
+    }
+  }
+}

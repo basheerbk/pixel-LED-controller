@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Arduino build cache
+esp32/**/.pio/
+esp32/**/build/
+esp32/**/.vscode/
+
+# Logs
+*.log
+npm-debug.log*
